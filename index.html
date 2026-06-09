@@ -3,314 +3,1038 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memory Book</title>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>Happy Birthday Prayag ✨</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* Base Styles */
-        body {
-            font-family: 'Merriweather', serif; /* High-quality serif font */
-            background-color: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #fdfbfb;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa8c2c;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
             margin: 0;
-            overflow: hidden; /* Prevent scroll bars during flips */
-        }
-
-        /* Book Container */
-        .book-container {
-            perspective: 1500px; /* 3D effect depth */
-            width: 90vw;
-            max-width: 600px; /* Desktop width */
-            height: 80vh;
-            max-height: 800px; /* Desktop height */
-            position: relative;
-        }
-
-        /* Book Structure */
-        .book {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 1s;
-        }
-
-        /* Pages */
-        .page {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            background-color: #fff;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Soft shadow */
-            border-radius: 10px; /* Rounded corners */
-            transform-origin: left center; /* Pivot point for flip */
-            transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1); /* Smooth easing */
-            z-index: 1; /* Default z-index */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            padding: 0;
             box-sizing: border-box;
-            backface-visibility: hidden; /* Hide back when flipped */
         }
 
-        /* Front Cover Specifics */
-        .front-cover {
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            z-index: 20; /* Ensure front cover is on top initially */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .front-cover h1 {
-            font-size: 2.5rem;
-            color: #333;
-            margin-bottom: 0.5rem;
-            text-align: center;
+        h1, h2, h3, h4, h5, h6, .serif {
+            font-family: 'Playfair Display', serif;
         }
 
-        .front-cover .date {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 2rem;
+        .handwritten {
+            font-family: 'Caveat', cursive;
         }
 
-        .open-btn {
-            padding: 10px 20px;
-            font-size: 1rem;
-            color: #fff;
-            background-color: #333;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
+        /* Glassmorphism utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
         }
 
-        .open-btn:hover {
-            background-color: #555;
-        }
-
-        /* Content Pages */
-        .content-page {
-            background-color: #fafafa;
-        }
-
-        .image-placeholder {
-            width: 90%;
-            height: 50%; /* Top half */
-            background-color: #ddd;
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            z-index: 9999;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
-            border-radius: 5px;
+            flex-direction: column;
+            transition: opacity 1s ease-out;
+        }
+
+        .loader-text {
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        .loader-bar-container {
+            width: 200px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            margin-top: 20px;
             overflow: hidden;
         }
 
-        .image-placeholder img {
+        .loader-bar {
+            height: 100%;
+            width: 0;
+            background: var(--gold-primary);
+            animation: load 2s ease-out forwards;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        @keyframes load {
+            100% { width: 100%; }
+        }
+
+        /* Audio Toggle */
+        #audio-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        #audio-toggle:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        }
+
+        /* Canvas for particles */
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-        }
-
-        .text-caption {
-            width: 90%;
-            height: 40%; /* Bottom half */
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #444;
-            text-align: center;
-            overflow-y: auto; /* Scroll if text is too long */
-        }
-
-        /* Back Cover */
-        .back-cover {
-            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); /* Example gradient */
-            color: #fff;
             z-index: 1;
         }
 
-        .back-cover h2 {
-            font-size: 2rem;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 2s ease-out, transform 2s ease-out;
+        }
+
+        body.loaded .hero-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            color: transparent;
+            background: linear-gradient(45deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+            background-clip: text;
+            -webkit-background-clip: text;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+            color: var(--gold-primary);
+            opacity: 0;
+            transition: opacity 2s ease-out 1s; /* delayed appearance */
+        }
+
+        body.loaded .scroll-indicator {
+            opacity: 1;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        /* Memory Timeline Section */
+        #timeline {
+            padding: 100px 20px;
+            background: var(--bg-color);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: var(--gold-primary);
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Central line */
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--gold-primary), transparent);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        /* Circles on the timeline */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-color);
+            border: 4px solid var(--gold-primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--gold-primary);
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            position: relative;
+            border-radius: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .timeline-content img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .timeline-content h3 {
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0%;
+            }
+            .timeline-item::after {
+                left: 21px;
+            }
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+
+        /* Reasons You're Special Section */
+        #reasons {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, var(--bg-color) 0%, #111 100%);
+        }
+
+        .reasons-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .reason-card {
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px;
+            transition: transform 0.4s ease, background 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .reason-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(212,175,55,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .reason-card:hover::before {
+            opacity: 1;
+        }
+
+        .reason-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .reason-card h3 {
+            color: var(--gold-light);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .reason-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* Message & Interactive Gifts */
+        #message-gifts {
+            padding: 100px 20px;
+            background: var(--bg-color);
+            text-align: center;
+            position: relative;
+        }
+
+        .typewriter-container {
+            max-width: 800px;
+            margin: 0 auto 80px auto;
+            min-height: 150px; /* prevent layout shift */
+        }
+
+        #typewriter-text {
+            font-size: 2.5rem;
+            color: var(--gold-light);
+            line-height: 1.4;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--gold-primary);
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .gifts-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .gift-svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--gold-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .gift-box.opened .gift-svg {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        .gift-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 200px;
+            padding: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--gold-primary);
+            border-radius: 12px;
+            color: var(--text-color);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            pointer-events: none;
+        }
+
+        .gift-box.opened .gift-content {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* Easter Egg / Balloons */
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            width: 80px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), var(--gold-primary));
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: 100;
+            pointer-events: auto; /* clickable */
+            cursor: crosshair;
+            transition: transform 0.2s;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 12px solid var(--gold-dark);
+        }
+
+        .balloon-string {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            width: 2px;
+            height: 50px;
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-50%);
+        }
+
+        .balloon.popped {
+            transform: scale(0);
+            opacity: 0;
+            transition: transform 0.1s, opacity 0.1s;
+        }
+
+        /* Hidden Easter Egg Modal */
+        #easter-egg-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+            backdrop-filter: blur(10px);
+        }
+
+        #easter-egg-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .easter-egg-content {
+            text-align: center;
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--gold-primary);
+            max-width: 500px;
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #easter-egg-modal.active .easter-egg-content {
+            transform: scale(1);
+        }
+
+        /* Surprise Ending Section */
+        #finale {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #222 0%, #000 100%);
+            position: relative;
+            overflow: hidden;
             text-align: center;
         }
 
-        /* Flip Logic Classes */
-        .flipped {
-            transform: rotateY(-180deg);
-            z-index: 0 !important; /* Send to back when flipped */
+        .finale-content {
+            z-index: 10;
         }
 
-        /* Z-Index Handling for Stacking */
-        /* Initially, pages are stacked. Front cover is top (20).
-           Page 1 is below (19), Page 2 (18), etc. Back cover is bottom (1). */
+        .finale-title {
+            font-size: 6rem;
+            color: transparent;
+            background: linear-gradient(to right, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-        /* Responsive Design */
+        .finale-subtitle {
+            font-size: 2rem;
+            color: var(--gold-light);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.5s;
+        }
+
+        #finale.active .finale-title {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #finale.active .finale-subtitle {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+        }
+
         @media (max-width: 768px) {
-            .book-container {
-                width: 95vw;
-                height: 85vh;
-            }
-
-            .front-cover h1 {
-                font-size: 2rem;
-            }
-
-            .text-caption {
-                font-size: 1rem;
+            .finale-title {
+                font-size: 3.5rem;
             }
         }
+
     </style>
 </head>
 <body>
 
-    <div class="book-container">
-        <div class="book" id="book">
-            <!-- Pages will be injected here by JavaScript -->
+    <!-- Hero Section -->
+    <section id="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-subtitle">A Special Day For A Special Person</div>
+            <h1 class="hero-title serif">Happy Birthday<br>Prayag ✨</h1>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Memory Timeline Section -->
+    <section id="timeline">
+        <h2 class="section-title serif">Beautiful Memories</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Memory 1">
+                    <h3 class="serif">The Beginning</h3>
+                    <p>Every moment spent together has been a treasure. From the very first day, you brought so much light.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Memory 2">
+                    <h3 class="serif">Unforgettable Adventures</h3>
+                    <p>We've traveled, laughed, and explored. Those wild, spontaneous trips will forever be etched in my heart.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Memory 3">
+                    <h3 class="serif">Quiet Evenings</h3>
+                    <p>It's not just the big moments, but the quiet ones—just sitting together, talking about everything and nothing.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <img src="https://images.unsplash.com/photo-1533174000276-25f0e3860dc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Memory 4">
+                    <h3 class="serif">To The Future</h3>
+                    <p>I can't wait to see what the future holds for us. Here's to making countless more memories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons You're Special -->
+    <section id="reasons">
+        <h2 class="section-title serif">Why You Are Special</h2>
+        <div class="reasons-grid">
+            <div class="reason-card glass">
+                <span class="reason-icon">💫</span>
+                <h3 class="serif">Your Bright Energy</h3>
+                <p>You have an unmatched ability to light up any room you walk into, making everyone around you feel warm and welcomed.</p>
+            </div>
+            <div class="reason-card glass">
+                <span class="reason-icon">❤️</span>
+                <h3 class="serif">Your Golden Heart</h3>
+                <p>Your kindness and compassion are boundless. You always put others first and love with an open heart.</p>
+            </div>
+            <div class="reason-card glass">
+                <span class="reason-icon">🎭</span>
+                <h3 class="serif">Your Sense of Humor</h3>
+                <p>Nobody can make me laugh quite like you do. Your wit and joy are completely contagious.</p>
+            </div>
+            <div class="reason-card glass">
+                <span class="reason-icon">🌟</span>
+                <h3 class="serif">Your Strength</h3>
+                <p>You inspire me every day with your resilience and determination to overcome anything life throws your way.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message and Interactive Gifts -->
+    <section id="message-gifts">
+        <div class="typewriter-container">
+            <span id="typewriter-text" class="handwritten"></span><span class="cursor">&nbsp;</span>
+        </div>
+
+        <h2 class="section-title serif" style="margin-bottom: 40px; font-size: 2rem;">Tap to open your gifts</h2>
+
+        <div class="gifts-container">
+            <div class="gift-box" onclick="openGift(this)">
+                <svg class="gift-svg" viewBox="0 0 24 24">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+                <div class="gift-content">
+                    <h4 class="serif" style="color:var(--gold-light); margin-bottom:10px;">A Promise</h4>
+                    <p style="font-size: 0.9rem;">To always stand by your side, through all of life's ups and downs.</p>
+                </div>
+            </div>
+
+            <div class="gift-box" onclick="openGift(this)">
+                <svg class="gift-svg" viewBox="0 0 24 24">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+                <div class="gift-content">
+                    <h4 class="serif" style="color:var(--gold-light); margin-bottom:10px;">A Wish</h4>
+                    <p style="font-size: 0.9rem;">For all your wildest dreams to come true this year.</p>
+                </div>
+            </div>
+
+            <div class="gift-box" onclick="openGift(this)">
+                <svg class="gift-svg" viewBox="0 0 24 24">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+                <div class="gift-content">
+                    <h4 class="serif" style="color:var(--gold-light); margin-bottom:10px;">A Hug</h4>
+                    <p style="font-size: 0.9rem;">Sending you the biggest, warmest virtual hug right now! 🤗</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surprise Ending -->
+    <section id="finale">
+        <div class="finale-content">
+            <h1 class="finale-title serif">Happy Birthday!</h1>
+            <p class="finale-subtitle handwritten">Today is all about you ❤️</p>
+        </div>
+    </section>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-text serif">Preparing Magic</div>
+        <div class="loader-bar-container">
+            <div class="loader-bar"></div>
         </div>
     </div>
 
+    <!-- Easter Egg Modal -->
+    <div id="easter-egg-modal">
+        <div class="easter-egg-content">
+            <h2 class="serif" style="color:var(--gold-primary); margin-bottom:20px;">You found a secret! 🎈</h2>
+            <p style="margin-bottom: 20px;">You're always finding the good in everything. Here's a secret message just for you: You mean the world to me!</p>
+            <button class="glass" style="padding: 10px 20px; color: var(--gold-primary); border: 1px solid var(--gold-primary); cursor:pointer;" onclick="document.getElementById('easter-egg-modal').classList.remove('active')">Close</button>
+        </div>
+    </div>
+
+    <!-- Audio Toggle -->
+    <button id="audio-toggle">
+        <svg id="audio-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+    <audio id="bg-music" loop>
+        <!-- A placeholder premium ambient audio track. In production this would be an actual file. -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-ambient-piano-and-strings-107.mp3" type="audio/mpeg">
+    </audio>
+
     <script>
-        // --- CUSTOMIZATION SECTION ---
-        // Edit this object to change content.
-        const bookConfig = {
-            title: "My Memory Book",
-            date: "October 2023",
-            pages: [
-                {
-                    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80", // Landscape placeholder
-                    text: "Page 1: A beautiful start to our journey. The mountains were breathtaking."
-                },
-                {
-                    image: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=600&q=80", // Nature placeholder
-                    text: "Page 2: Walking through the quiet forest, listening to the birds."
-                },
-                {
-                    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80", // Misty forest
-                    text: "Page 3: The mist rolling in over the hills created a mysterious atmosphere."
-                },
-                {
-                    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80", // Sunlight
-                    text: "Page 4: Sunlight filtering through the canopy, warming our faces."
-                },
-                {
-                    image: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=600&q=80", // Autumn
-                    text: "Page 5: As the seasons changed, the colors became vibrant and warm."
-                }
-            ],
-            closingMessage: "Thank you for sharing these memories with me."
-        };
-        // -----------------------------
-
-        const book = document.getElementById('book');
-        let currentPageIndex = 0; // 0 = Front Cover, 1-5 = Pages, 6 = Back Cover
-        const totalPages = bookConfig.pages.length + 2; // +2 for covers
-        let startX = 0;
-
-        function initBook() {
-            // 1. Create Front Cover
-            const frontCover = document.createElement('div');
-            frontCover.className = 'page front-cover';
-            frontCover.style.zIndex = totalPages; // Topmost
-            frontCover.innerHTML = `
-                <h1>${bookConfig.title}</h1>
-                <div class="date">${bookConfig.date}</div>
-                <button class="open-btn" onclick="nextPage()">Open</button>
-            `;
-            book.appendChild(frontCover);
-
-            // 2. Create Content Pages
-            bookConfig.pages.forEach((pageData, index) => {
-                const page = document.createElement('div');
-                page.className = 'page content-page';
-                // Calculate z-index: high for early pages, low for later pages
-                page.style.zIndex = totalPages - 1 - index;
-                page.innerHTML = `
-                    <div class="image-placeholder">
-                        <img src="${pageData.image}" alt="Memory Image ${index + 1}">
-                    </div>
-                    <div class="text-caption">${pageData.text}</div>
-                `;
-                // Click to turn page
-                page.addEventListener('click', () => nextPage());
-                book.appendChild(page);
-            });
-
-            // 3. Create Back Cover
-            const backCover = document.createElement('div');
-            backCover.className = 'page back-cover';
-            backCover.style.zIndex = 1; // Bottommost
-            backCover.innerHTML = `
-                <h2>${bookConfig.closingMessage}</h2>
-                <button class="open-btn" style="margin-top:20px;" onclick="resetBook()">Close Book</button>
-            `;
-            // Allow clicking back cover to close (optional, but good UX)
-            backCover.addEventListener('click', () => resetBook());
-            book.appendChild(backCover);
-
-            // Add Touch Event Listeners for Mobile Swipe
-            book.addEventListener('touchstart', handleTouchStart, false);
-            book.addEventListener('touchend', handleTouchEnd, false);
-        }
-
-        function nextPage() {
-            if (currentPageIndex < totalPages - 1) {
-                const pages = document.querySelectorAll('.page');
-                pages[currentPageIndex].classList.add('flipped');
-                currentPageIndex++;
-            }
-        }
-
-        function prevPage() {
-            if (currentPageIndex > 0) {
-                currentPageIndex--;
-                const pages = document.querySelectorAll('.page');
-                pages[currentPageIndex].classList.remove('flipped');
-            }
-        }
-
-        function resetBook() {
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('flipped'));
-            currentPageIndex = 0;
-        }
-
-        // Touch Handling
-        function handleTouchStart(e) {
-            startX = e.changedTouches[0].screenX;
-        }
-
-        function handleTouchEnd(e) {
-            const endX = e.changedTouches[0].screenX;
-            const diffX = startX - endX;
-
-            // Threshold for swipe
-            if (Math.abs(diffX) > 50) {
-                if (diffX > 0) {
-                    // Swipe Left -> Next Page
-                    nextPage();
-                } else {
-                    // Swipe Right -> Previous Page
-                    prevPage();
-                }
-            }
-        }
-
-        // Keyboard Navigation
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight') {
-                nextPage();
-            } else if (e.key === 'ArrowLeft') {
-                prevPage();
-            }
+        // Loader logic
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.body.classList.add('loaded');
+                }, 1000);
+            }, 2000); // Fake load time for effect
         });
 
-        // Initialize on Load
-        window.onload = initBook;
+        // Audio toggle
+        const audio = document.getElementById('bg-music');
+        const audioBtn = document.getElementById('audio-toggle');
+        const audioIcon = document.getElementById('audio-icon');
+        let isPlaying = false;
 
+        audioBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            } else {
+                audio.play();
+                audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Particle System
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particlesArray = [];
+            const numberOfParticles = (canvas.width * canvas.height) / 9000;
+
+            for (let i = 0; i < numberOfParticles; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const directionX = (Math.random() * 0.4) - 0.2;
+                const directionY = (Math.random() * 0.4) - 0.2;
+                const size = (Math.random() * 2) + 0.5;
+                const color = Math.random() > 0.5 ? '#d4af37' : '#ffffff';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.density = (Math.random() * 30) + 1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+
+        // Intersection Observer for Timeline Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .reason-card').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Typewriter Effect
+        const textToType = "To the person who makes the world a better place just by being in it. Wishing you the happiest of birthdays, Prayag.";
+        const typewriterElement = document.getElementById('typewriter-text');
+        let typeIndex = 0;
+        let typeStarted = false;
+
+        function typeWriter() {
+            if (typeIndex < textToType.length) {
+                typewriterElement.textContent += textToType.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 50); // Typing speed
+            }
+        }
+
+        // Trigger typewriter when section is in view
+        const typeObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !typeStarted) {
+                typeStarted = true;
+                setTimeout(typeWriter, 500); // Small delay before typing starts
+            }
+        }, { threshold: 0.5 });
+
+        typeObserver.observe(document.getElementById('message-gifts'));
+
+        // Interactive Gifts
+        function openGift(element) {
+            if (!element.classList.contains('opened')) {
+                element.classList.add('opened');
+                // Optional: Play a small chime or pop sound here
+            }
+        }
+
+        // Balloons and Easter Egg
+        let poppedCount = 0;
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+
+            // Random horizontal position
+            balloon.style.left = Math.random() * 90 + 'vw';
+
+            // Random float speed
+            const duration = Math.random() * 5 + 8; // 8-13 seconds
+            balloon.style.transition = `transform ${duration}s linear, opacity 0.1s`;
+
+            // Add string
+            const string = document.createElement('div');
+            string.classList.add('balloon-string');
+            balloon.appendChild(string);
+
+            document.body.appendChild(balloon);
+
+            // Start floating up
+            setTimeout(() => {
+                balloon.style.transform = `translateY(-120vh) translateX(${(Math.random() - 0.5) * 100}px)`;
+            }, 100);
+
+            // Pop interaction
+            balloon.addEventListener('click', () => {
+                balloon.classList.add('popped');
+                poppedCount++;
+                if (poppedCount === 3) {
+                    // Trigger Easter Egg
+                    setTimeout(() => {
+                        document.getElementById('easter-egg-modal').classList.add('active');
+                    }, 500);
+                }
+                setTimeout(() => balloon.remove(), 200);
+            });
+
+            // Remove when off screen
+            setTimeout(() => {
+                if(document.body.contains(balloon)) {
+                    balloon.remove();
+                }
+            }, duration * 1000);
+        }
+
+        // Release balloons periodically after loading
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                setInterval(createBalloon, 4000);
+            }, 3000);
+        });
+
+        // Confetti Explosion and Finale Animation
+        const finaleObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                document.getElementById('finale').classList.add('active');
+                fireConfetti();
+                finaleObserver.disconnect(); // Only fire once
+            }
+        }, { threshold: 0.5 });
+
+        finaleObserver.observe(document.getElementById('finale'));
+
+        function fireConfetti() {
+            const colors = ['#d4af37', '#ffffff', '#ff9a9e', '#fecfef'];
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                document.getElementById('finale').appendChild(confetti);
+
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                // Randomize shape (some circles, some rectangles)
+                if (Math.random() > 0.5) confetti.style.borderRadius = '50%';
+
+                // Animation physics
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 15 + Math.random() * 25;
+                const tx = Math.cos(angle) * velocity * 20;
+                const ty = Math.sin(angle) * velocity * 20 + 200; // gravity bias
+
+                confetti.style.opacity = 1;
+                confetti.animate([
+                    { transform: 'translate(-50%, -50%) scale(0) rotate(0deg)' },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    fill: 'forwards'
+                });
+
+                // cleanup
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
     </script>
 </body>
 </html>
